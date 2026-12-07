@@ -1,0 +1,620 @@
+:root {
+  --bg: #fafafa;
+  --text: #111113;
+  --muted: #686870;
+  --line: #e4e4e7;
+  --dot: rgba(17, 17, 19, 0.08);
+  --earth: #2563eb;
+  --selection: rgba(17, 17, 19, 0.08);
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0c;
+    --text: #f3f3f5;
+    --muted: #8e8e98;
+    --line: #232327;
+    --dot: rgba(243, 243, 245, 0.07);
+    --earth: #60a5fa;
+    --selection: rgba(243, 243, 245, 0.14);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 2.5rem 1.5rem;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.solar-system {
+  position: absolute;
+  top: 50%;
+  right: clamp(0.5rem, 4vw, 4rem);
+  width: min(38vw, 360px);
+  height: auto;
+  transform: translateY(-50%);
+  color: var(--muted);
+  opacity: 0.78;
+}
+
+.planet-orbit {
+  transform-origin: 300px 300px;
+}
+
+.p-mercury { animation: spin 12s linear infinite; }
+.p-venus   { animation: spin 18s linear infinite; }
+.p-earth   { animation: spin 26s linear infinite; }
+.p-mars    { animation: spin 36s linear infinite; }
+.p-jupiter { animation: spin 56s linear infinite; }
+.p-saturn  { animation: spin 76s linear infinite; }
+.p-uranus  { animation: spin 98s linear infinite; }
+.p-neptune { animation: spin 124s linear infinite; }
+
+.earth-dot {
+  fill: var(--earth);
+  filter: drop-shadow(0 0 6px var(--earth));
+}
+
+.earth-halo {
+  stroke: var(--earth);
+  opacity: 0.45;
+}
+
+.sun-core {
+  fill: #f59e0b;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.55));
+}
+
+.sun-corona {
+  stroke: #f59e0b;
+  opacity: 0.6;
+}
+
+/* Minimal workspace scene (bottom-left) */
+.workspace-scene {
+  position: absolute;
+  bottom: 0.75rem;
+  left: clamp(0.75rem, 4vw, 3.5rem);
+  width: clamp(260px, 34vw, 410px);
+  height: auto;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.cat-tail {
+  transform-origin: 230px 117px;
+  animation: tailWag 2.4s ease-in-out infinite;
+}
+
+.cat-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: catBlink 4.5s ease-in-out infinite;
+}
+
+.cat-paw {
+  transform-origin: 200px 129px;
+  animation: pawTap 2s ease-in-out infinite;
+}
+
+.cat-ball {
+  animation: ballBounce 2s ease-in-out infinite;
+}
+
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes catBlink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes pawTap {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-16deg);
+  }
+  65% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes ballBounce {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  45% {
+    transform: translate(-5px, -7px);
+  }
+  70% {
+    transform: translate(-2px, 0);
+  }
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h1.typing {
+  margin: 0;
+  min-height: 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  background: var(--text);
+  will-change: opacity;
+  animation: blinkCaret 0.9s steps(2, start) infinite;
+}
+
+.about,
+.projects {
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.about h2,
+.projects h2,
+.find-me h2 {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+
+.about p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.project-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.project-title .arrow {
+  font-size: 0.8em;
+  color: var(--muted);
+  opacity: 0.6;
+  transition: transform 0.18s ease, opacity 0.18s ease, color 0.15s ease;
+}
+
+.project-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.project-list a:hover .arrow {
+  opacity: 1;
+  color: var(--text);
+  transform: translate(1.5px, -1.5px);
+}
+
+.project-list a:hover .project-desc {
+  color: var(--text);
+}
+
+.project-list a:focus-visible {
+  outline: 1.5px solid var(--text);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.find-me {
+  padding-top: 1.6rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.46rem 0.78rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.links a .social-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+
+.links a .arrow {
+  font-size: 0.82em;
+  opacity: 0.55;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.links a:hover {
+  color: var(--text);
+  border-color: var(--muted);
+  transform: translateY(-1px);
+}
+
+.links a:hover .social-icon {
+  opacity: 1;
+}
+
+.links a:hover .arrow {
+  opacity: 1;
+  transform: translate(1.5px, -1.5px);
+}
+
+.links a:focus-visible {
+  outline: 1.5px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Minimalist framed wall art (above the desk on the left) */
+.wall-art {
+  position: absolute;
+  bottom: clamp(140px, 16.5vw, 195px);
+  left: clamp(1.5rem, 5.5vw, 5rem);
+  width: clamp(68px, 7.5vw, 92px);
+  height: auto;
+  color: var(--muted);
+  opacity: 0.72;
+  transform-origin: 60px 10px;
+  animation: artSway 9s ease-in-out infinite;
+}
+
+.screen-cursor {
+  animation: cursorBlink 1.1s steps(2, start) infinite;
+}
+
+.phone-scroll {
+  animation: phoneScroll 2.2s ease-in-out infinite;
+}
+
+.chair-rock {
+  transform-origin: 137px 106px;
+  animation: chairRock 4.2s ease-in-out infinite;
+}
+
+.boy-head {
+  transform-origin: 127px 62px;
+  animation: headBob 2.4s ease-in-out infinite;
+}
+
+.boy-leg {
+  transform-origin: 156px 100px;
+  animation: legSwing 2.4s ease-in-out infinite;
+}
+
+.lamp-glow {
+  opacity: 0.08;
+  animation: lampPulse 5s ease-in-out infinite;
+}
+
+.steam {
+  animation: steamRise 3.2s ease-in-out infinite;
+}
+
+.steam-2 {
+  animation-delay: 1.2s;
+}
+
+@keyframes artSway {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes cursorBlink {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes phoneScroll {
+  0%,
+  100% {
+    transform: translateY(3px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes lampPulse {
+  0%,
+  100% {
+    opacity: 0.06;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes blinkCaret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes chairRock {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes headBob {
+  0%,
+  100% {
+    transform: rotate(-1.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3.5deg) translateY(0.8px);
+  }
+}
+
+@keyframes legSwing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-2.5deg);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  45% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .caret,
+  .planet-orbit,
+  .cat-tail,
+  .cat-eye,
+  .cat-paw,
+  .cat-ball,
+  .wall-art,
+  .screen-cursor,
+  .phone-scroll,
+  .boy-head,
+  .boy-leg,
+  .chair-rock,
+  .lamp-glow,
+  .steam {
+    animation: none;
+  }
+
+  .caret {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    align-content: start;
+    padding: 2.25rem 1.25rem 3rem;
+  }
+
+  .wrap {
+    margin: 0 auto;
+  }
+
+  .solar-system {
+    top: 1.25rem;
+    right: -75px;
+    width: 210px;
+    transform: none;
+    opacity: 0.32;
+  }
+
+  .wall-art {
+    bottom: 112px;
+    left: 1rem;
+    width: 54px;
+    opacity: 0.22;
+  }
+
+  .workspace-scene {
+    bottom: 0.5rem;
+    left: 0.5rem;
+    width: 220px;
+    opacity: 0.28;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 1.75rem 1.15rem 2.5rem;
+  }
+
+  .intro {
+    padding-bottom: 1.25rem;
+  }
+
+  h1.typing {
+    font-size: 1.48rem;
+  }
+
+  .about,
+  .projects {
+    padding: 1.3rem 0;
+  }
+
+  .find-me {
+    padding-top: 1.3rem;
+  }
+
+  .links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .links a {
+    display: flex;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .links a .arrow {
+    margin-left: auto;
+  }
+}

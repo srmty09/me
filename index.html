@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>srmty09</title>
+  <meta name="description" content="doing my master's in mathematics at nit rourkela. exploring deep learning, llm post training, ai agents, and backend systems. mostly interested in learning new things and building stuff." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <svg class="solar-system" viewBox="0 0 600 600" fill="none">
+      <!-- Sun -->
+      <circle class="sun-core" cx="300" cy="300" r="10" />
+      <circle class="sun-corona" cx="300" cy="300" r="15" stroke-width="1" stroke-dasharray="2 4" />
+
+      <!-- Mercury -->
+      <circle cx="300" cy="300" r="32" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" />
+      <g class="planet-orbit p-mercury">
+        <circle cx="300" cy="268" r="2" fill="currentColor" />
+      </g>
+
+      <!-- Venus -->
+      <circle cx="300" cy="300" r="52" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" />
+      <g class="planet-orbit p-venus">
+        <circle cx="300" cy="248" r="3" fill="currentColor" />
+      </g>
+
+      <!-- Earth -->
+      <circle cx="300" cy="300" r="76" stroke="currentColor" stroke-width="1" stroke-opacity="0.7" stroke-dasharray="3 5" />
+      <g class="planet-orbit p-earth">
+        <circle class="earth-halo" cx="300" cy="224" r="7.5" fill="none" stroke-width="1" />
+        <circle class="earth-dot" cx="300" cy="224" r="3.8" />
+      </g>
+
+      <!-- Mars -->
+      <circle cx="300" cy="300" r="102" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" />
+      <g class="planet-orbit p-mars">
+        <circle cx="300" cy="198" r="2.6" fill="currentColor" />
+      </g>
+
+      <!-- Jupiter -->
+      <circle cx="300" cy="300" r="142" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" stroke-dasharray="8 6" />
+      <g class="planet-orbit p-jupiter">
+        <circle cx="300" cy="158" r="6" fill="currentColor" />
+      </g>
+
+      <!-- Saturn -->
+      <circle cx="300" cy="300" r="186" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" />
+      <g class="planet-orbit p-saturn">
+        <circle cx="300" cy="114" r="5" fill="currentColor" />
+        <ellipse cx="300" cy="114" rx="10" ry="3.2" transform="rotate(-22 300 114)" stroke="currentColor" stroke-width="1" />
+      </g>
+
+      <!-- Uranus -->
+      <circle cx="300" cy="300" r="228" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45" stroke-dasharray="4 7" />
+      <g class="planet-orbit p-uranus">
+        <circle cx="300" cy="72" r="4" fill="currentColor" />
+      </g>
+
+      <!-- Neptune -->
+      <circle cx="300" cy="300" r="268" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4" />
+      <g class="planet-orbit p-neptune">
+        <circle cx="300" cy="32" r="3.8" fill="currentColor" />
+      </g>
+    </svg>
+
+    <!-- Minimalist framed wall art (top-left) -->
+    <svg class="wall-art" viewBox="0 0 120 140" fill="none">
+      <circle cx="60" cy="10" r="2" fill="currentColor" opacity="0.6" />
+      <path d="M36 28 L 60 11 L 84 28" stroke="currentColor" stroke-width="1" stroke-opacity="0.45" />
+      <rect x="20" y="28" width="80" height="96" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4" />
+      <rect x="30" y="38" width="60" height="76" rx="1.5" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4" />
+      <circle cx="68" cy="60" r="10" stroke="currentColor" stroke-width="1.2" />
+      <path d="M32 96 Q 48 76, 62 88 T 88 80" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      <path d="M32 104 Q 54 90, 88 100" stroke="currentColor" stroke-width="1" stroke-opacity="0.55" stroke-linecap="round" />
+    </svg>
+
+    <!-- Minimal workspace scene on bottom-left: man chilling, dual monitors, keyboard, mouse, cpu & playful cat -->
+    <svg class="workspace-scene" viewBox="0 0 285 145" fill="none">
+      <!-- Floor line -->
+      <line x1="14" y1="132" x2="270" y2="132" stroke="currentColor" stroke-width="1" stroke-opacity="0.3" stroke-linecap="round" />
+
+      <!-- Small potted floor plant next to left desk leg -->
+      <path d="M20 118 L 32 118 L 30 132 L 22 132 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M26 118 C 26 110, 21 106, 18 108 C 19 112, 23 115, 26 118 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+      <path d="M26 118 C 26 108, 31 104, 34 107 C 33 111, 29 115, 26 118 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+      <line x1="26" y1="118" x2="26" y2="103" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+
+      <!-- Table / Desk (shorter, snug around CPU) -->
+      <line x1="28" y1="86" x2="254" y2="86" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <line x1="40" y1="86" x2="40" y2="132" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="244" y1="86" x2="244" y2="132" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+
+      <!-- Minimal arching desk lamp + soft glow over notebooks -->
+      <polygon class="lamp-glow" points="54,53 45,86 77,86 62,53" fill="currentColor" />
+      <line x1="36" y1="86" x2="46" y2="86" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M41 86 L 38 58 C 38 49, 49 46, 56 50" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+      <path d="M52 52 L 62 49 L 63 54 L 53 54 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+
+      <!-- Stacked notebooks & pen on the left side of the table -->
+      <rect x="49" y="82" width="26" height="4" rx="1" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+      <rect x="51" y="78" width="22" height="4" rx="1" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+      <line x1="53" y1="76" x2="70" y2="76" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.7" />
+      <path d="M68 82 L 68 89 L 70 87.5 L 72 89 L 72 82" stroke="currentColor" stroke-width="1" stroke-linejoin="round" opacity="0.75" />
+
+      <!-- Water bottle near the books -->
+      <rect x="79" y="69" width="8" height="17" rx="1.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+      <rect x="81" y="66.5" width="4" height="2.5" rx="0.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+
+      <!-- Dual Monitors on table -->
+      <!-- Left monitor -->
+      <path d="M118 73 L 117 86 M128 73 L 129 86 M112 86 L 134 86" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      <rect x="94" y="34" width="56" height="39" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4" />
+      <rect x="99" y="39" width="46" height="28" rx="1.5" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4" />
+      <line x1="104" y1="47" x2="124" y2="47" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55" stroke-linecap="round" />
+      <line x1="104" y1="53" x2="134" y2="53" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.4" stroke-linecap="round" />
+      <line x1="104" y1="59" x2="118" y2="59" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.4" stroke-linecap="round" />
+      <rect class="screen-cursor" x="121" y="56.5" width="2" height="4.5" fill="currentColor" />
+
+      <!-- Right monitor -->
+      <path d="M178 73 L 177 86 M188 73 L 189 86 M172 86 L 194 86" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      <rect x="155" y="34" width="56" height="39" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4" />
+      <rect x="160" y="39" width="46" height="28" rx="1.5" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4" />
+      <path d="M165 58 Q 173 45, 182 54 T 201 47" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.5" stroke-linecap="round" fill="none" />
+      <line x1="165" y1="62" x2="190" y2="62" stroke="currentColor" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+
+      <!-- Keyboard, Mouse & Coffee cup near keyboard/mouse -->
+      <rect x="124" y="83" width="32" height="3" rx="1" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+      <path d="M162 86 C 162 82.5, 169 82.5, 169 86 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+      <rect x="176" y="75" width="9" height="11" rx="1.5" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+      <path d="M185 77.5 C 189 77.5, 189 83.5, 185 83.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+      <path class="steam steam-1" d="M179 72 Q 177 68, 180 65" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />
+      <path class="steam steam-2" d="M182 72 Q 184 68, 181 65" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />
+
+      <!-- CPU tower on the table -->
+      <rect x="219" y="52" width="19" height="34" rx="2.5" fill="var(--bg)" stroke="currentColor" stroke-width="1.3" />
+      <circle cx="228.5" cy="59" r="1.2" fill="currentColor" />
+      <line x1="223" y1="74" x2="234" y2="74" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round" />
+      <line x1="223" y1="78" x2="234" y2="78" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round" />
+
+      <!-- Playful crouched cat on the floor near his leg, batting a yarn ball -->
+      <g class="floor-cat">
+        <!-- Excited high-curled wagging tail -->
+        <path class="cat-tail" d="M230 117 C 239 109, 240 97, 232 95 C 228 94, 226 98, 229 101" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+        <!-- Smooth crouched body (low shoulders, dipped spine, raised haunches) -->
+        <path d="M204 127 C 209 124, 214 121, 218 116 C 222 112, 229 113, 231 120 C 232 125, 231 129, 229 132 L 222 132 C 222 128, 224 126, 224 126 C 218 128, 212 129, 207 132 L 201 132 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+        <!-- Low head facing left toward yarn ball -->
+        <path d="M195 120 C 195 115, 197 112, 198 108 L 202 112 C 204 111.5, 206 111.5, 208 112 L 211 108 C 212 112, 213 115, 213 120 C 213 125, 209 127.5, 204 127.5 C 199 127.5, 195 125, 195 120 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+        <!-- Eyes & nose -->
+        <circle class="cat-eye" cx="200" cy="119.5" r="1.1" fill="currentColor" />
+        <circle class="cat-eye" cx="206.5" cy="119.5" r="1.1" fill="currentColor" />
+        <circle cx="202.5" cy="122.5" r="0.8" fill="currentColor" />
+        <!-- Whiskers -->
+        <path d="M196 121.5 L 190 120.5 M196 123.5 L 190 124.5" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" opacity="0.55" />
+        <!-- Swatting front paw -->
+        <path class="cat-paw" d="M200 129 C 194 127, 191 124, 189 121" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+        <!-- Yarn ball + trailing thread -->
+        <g class="cat-ball">
+          <circle cx="183" cy="129" r="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+          <path d="M181 128 Q 183 130, 185 128 M182 131 Q 184 129, 185 130.5" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" opacity="0.7" />
+          <path d="M180 131 Q 176 133, 173 131" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
+        </g>
+      </g>
+
+      <!-- Man sitting sideways in chair, wearing cap & headphones, chilling & scrolling phone -->
+      <!-- Ergonomic desk chair (side-profile, reclined) -->
+      <g transform="translate(8, 0)">
+      <!-- Stationary hydraulic stem & wheeled base on floor -->
+      <line x1="137" y1="106" x2="137" y2="124" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M121 129 L 137 123 L 153 129" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="121" cy="130.5" r="1.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+      <circle cx="137" cy="130.5" r="1.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+      <circle cx="153" cy="130.5" r="1.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+
+      <!-- Rocking upper chair + boy chilling together -->
+      <g class="chair-rock">
+        <!-- Curved backrest & seat cushion -->
+        <path d="M117 69 C 115 82, 118 93, 124 101" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <rect x="120" y="101" width="34" height="5" rx="2.5" fill="var(--bg)" stroke="currentColor" stroke-width="1.4" />
+        <!-- Armrest -->
+        <path d="M123 88 L 140 88 L 140 101" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+
+        <!-- Legs chilling sideways (crossed / relaxed) -->
+        <path class="boy-leg" d="M128 101 L 156 100 L 165 128" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M131 101 L 152 107 L 148 129" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+
+        <!-- Torso leaning back flush against the chair backrest -->
+        <path d="M124 64 C 119 77, 121 90, 128 101" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+
+        <!-- Head (leaning back, gently bobbing to music) + Cap + Headphones -->
+        <g class="boy-head">
+          <circle cx="127" cy="55" r="7" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" />
+          <!-- Cap with sideways visor -->
+          <path d="M120 53 C 120 46.5, 134 46.5, 134 53 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M133 52.5 L 141 53" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <!-- Over-ear headphones (side view) -->
+          <path d="M126 46 C 125 50, 125 53, 126 55" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          <rect x="123" y="52.5" width="5" height="6.5" rx="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.3" />
+        </g>
+
+        <!-- Arm resting on armrest, holding & scrolling phone -->
+        <path d="M124 70 L 135 86 L 151 79" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Phone + subtle scrolling screen -->
+        <rect x="151" y="69" width="6.5" height="12" rx="1.5" transform="rotate(14 154 75)" fill="var(--bg)" stroke="currentColor" stroke-width="1.3" />
+        <line class="phone-scroll" x1="153.5" y1="73" x2="155.5" y2="73.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+      </g>
+      </g>
+    </svg>
+  </div>
+
+  <main class="wrap">
+    <header class="intro">
+      <h1 class="typing"><span id="typed-text">hi smruti here</span><span class="caret" aria-hidden="true"></span></h1>
+    </header>
+
+    <section class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">about</h2>
+      <p>
+        i am smruti ranjan mohanty, doing my master's in mathematics at nit rourkela. exploring deep learning, llm post training, ai agents, and backend systems. mostly interested in learning new things and building stuff.
+      </p>
+    </section>
+
+    <section class="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">projects</h2>
+      <ul class="project-list">
+        <li>
+          <a href="https://github.com/srmty09/portfolio-copilot" target="_blank" rel="noopener noreferrer">
+            <span class="project-title">portfolio-copilot <span class="arrow" aria-hidden="true">↗</span></span>
+            <span class="project-desc">stock portfolio risk analyzer with monte carlo var &amp; llm agent.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/srmty09/Deep-Learning" target="_blank" rel="noopener noreferrer">
+            <span class="project-title">deep-learning <span class="arrow" aria-hidden="true">↗</span></span>
+            <span class="project-desc">deep learning implementations from scratch.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/srmty09/mini-cloudinary" target="_blank" rel="noopener noreferrer">
+            <span class="project-title">mini-cloudinary <span class="arrow" aria-hidden="true">↗</span></span>
+            <span class="project-desc">image transformation website.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="find-me" aria-labelledby="find-me-heading">
+      <h2 id="find-me-heading">find me</h2>
+      <nav class="links" aria-label="Social links">
+        <a href="https://github.com/srmty09" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+          </svg>
+          <span>github</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://x.com/srmty09" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+          <span>x</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://instagram.com/srmty09" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+          <span>instagram</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="mailto:smruti45ranjan@gmail.com">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>mail</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const el = document.getElementById("typed-text");
+      if (!el) return;
+      const text = el.textContent;
+      el.textContent = "";
+      let i = 0;
+      const typeNext = () => {
+        if (i < text.length) {
+          el.textContent += text[i++];
+          setTimeout(typeNext, i === 3 ? 220 : 75);
+        }
+      };
+      setTimeout(typeNext, 220);
+    })();
+  </script>
+</body>
+</html>
