@@ -35,6 +35,7 @@
 
 html {
   height: 100%;
+  font-size: clamp(15px, 0.35vw + 13.5px, 18.5px);
 }
 
 body {
@@ -65,8 +66,8 @@ body {
 .solar-system {
   position: absolute;
   top: 50%;
-  right: clamp(0.5rem, 4vw, 4rem);
-  width: min(38vw, 360px);
+  right: clamp(1rem, 5vw, 5rem);
+  width: min(32vw, 420px);
   height: auto;
   transform: translateY(-50%);
   color: var(--muted);
@@ -189,7 +190,7 @@ body {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 460px;
+  max-width: 540px;
   animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
